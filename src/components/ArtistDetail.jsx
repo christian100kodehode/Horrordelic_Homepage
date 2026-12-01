@@ -301,8 +301,7 @@ const ArtistDetail = () => {
                                   }
                                   target="_self"
                                   // rel="noreferrer"
-                                >
-                                  <p className={styles.albumReleaseNameStream}>
+                                >                                  <p className={styles.albumReleaseNameStream}>
                                     {artist}: {album_name}
                                   </p>
                                   <div
