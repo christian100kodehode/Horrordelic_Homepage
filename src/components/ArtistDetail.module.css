@@ -185,16 +185,14 @@
   padding-top: 1em;
 }
 
-.artistHeader h2,
-.artistHeader h1,
+
 .appearsOnSectionLong p,
-.appearsOnSection p,
-.locationContainer h2,
-.locationContainer h3 {
+.artistHeader  h1,
+.locationContainer h3, h2
+ {
   font-family: "01digitall";
   color: white;
-  font-weight: lighter;
-  /* margin-bottom: 0; */
+  margin-bottom: 0.2em;
   letter-spacing: 0.1em;
 }
 
@@ -276,10 +274,6 @@
 } */
 
 .albumReleaseNameStream {
-  z-index: 2;
-  /* top: -5%; */
-  /* position: absolute; */
-  /* transition: all 0.5s ease; */
   background-color: var(--releaseContainerStreamLinksBg);
   border-radius: 20px;
   font-size: 1.5rem;
@@ -287,12 +281,12 @@
   border: var(--text-primary) 1px solid;
   min-height: 42px;
   text-align: center;
-  justify-content: center;
+
 }
-.albumReleaseNameStream p {}
+
 .streamLinks {
   position: absolute;
-  top: 85%;
+  top: 95%;
   width: 20em;
   display: flex;
   justify-content: space-evenly;
