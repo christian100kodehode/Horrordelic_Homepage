@@ -37,8 +37,9 @@
   cursor: pointer;
 }
 
-.artistlistMenu:hover {
-  background-color: var(--accentTransp);
+.artistlistMenu h2:hover {
+  /* background-color: var(--accentTransp); */
+  background-color: var(--accent);
   cursor: pointer;
   border-radius: 25% 0 0 25%;
 }

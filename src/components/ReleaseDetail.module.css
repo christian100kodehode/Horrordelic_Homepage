@@ -3,23 +3,23 @@
 }
 
 .trackList a {
-  color: var(--text-accent);
+  color: var(--text-primary);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .trackList a:hover {
-  color: #ffffff;
+  color: var(--bg-accent);
   text-decoration: underline;
 }
 
 /* Optional: give the second artist link a slightly different shade so the split is obvious */
 .trackList a:nth-of-type(2) {
-  color: rgb(255, 255, 255);
+  color: var(--bg-accent);
 }
 
 .trackList a:nth-of-type(2):hover {
-  color: black;
+ color: var(--bg-accent);
 }
 
 
@@ -45,7 +45,7 @@ h2 a {
 
 .artistAppearing a:hover {
   /* color: black; */
-  text-decoration: underline solid white 2px;
+  text-decoration: underline solid rgb(246, 255, 0) 2px;
 }
 
 .releaseImg {
@@ -62,6 +62,7 @@ h2 a {
 }
 
 .artistLink {
+   text-shadow: 1px 0px 1px var(--text-primary);
   color: var(--text-primary);
   text-decoration: none;
   transition: color 0.18s ease;
@@ -79,7 +80,7 @@ h2 a {
   display: flex;
   font-family: "helveticaNeue";
   font-size: 16px;
-  letter-spacing: 0.08rem;
+  letter-spacing: 0.04rem;
 }
 
 .musicPlayer {
@@ -145,11 +146,12 @@ iframe {
 }
 
 .trackList a {
-  color: black;
+  color: var(--bg-accent);
+  text-shadow: 1px 0px 1px var(--text-primary);
 }
 
 .trackList a:hover {
-  color: white;
+  color: var(--bg-accent);
 }
 
 .readMoreText p:nth-child(1) {

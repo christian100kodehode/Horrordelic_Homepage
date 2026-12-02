@@ -5,7 +5,7 @@ import styles from "./ArtistDetail.module.css";
 import { useParams } from "react-router";
 import { LazyLoadImage } from "react-lazy-load-image-component";
 import { HashLink } from "react-router-hash-link";
-
+ 
 // Importing images
 import bandCampLogo from "../images/bc-logotype-color-128.png";
 import spotifyLogo from "../images/spotifyLogo.png";
@@ -14,12 +14,27 @@ import { RiSoundcloudFill } from "react-icons/ri";
 import { RiFacebookCircleFill } from "react-icons/ri";
 import { RiContactsLine } from "react-icons/ri";
 import { RiInstagramFill } from "react-icons/ri";
-
+ 
+// Returns e.g. ["Artwork", "Mastering"] if the artist is credited for those roles
+const getCreditRoles = (credits, nameNoSpace) => {
+  const text = (credits ?? "").toString().replace(/\s/g, "").toLowerCase();
+  const n = nameNoSpace.toLowerCase();
+ 
+  const roles = [];
+  if (text.includes("artworkby" + n) || text.includes("artwork" + n)) {
+    roles.push("Artwork");
+  }
+  if (text.includes("masteringby" + n) || text.includes("mastering" + n)) {
+    roles.push("Mastering");
+  }
+  return roles;
+};
+ 
 const ArtistDetail = () => {
   const { id } = useParams();
-
+ 
   const [artist, setArtist] = useState({ name: {} });
-
+ 
   // State for loading Artist data
   const [isLoading, setIsLoading] = useState(false);
   const [list, setList] = useState([]);
@@ -35,15 +50,15 @@ const ArtistDetail = () => {
       // 2000 - if wanting timeout
     );
   };
-
+ 
   useEffect(() => {
     fetchData();
   }, []);
-
+ 
   // Get release data for artists releases and compilations
   const [album, setAlbum] = useState([]);
   const [isLoadingRelease, setIsLoadingRelease] = useState(false);
-
+ 
   const fetchDataRelease = () => {
     setIsLoadingRelease(true);
     setTimeout(
@@ -61,15 +76,15 @@ const ArtistDetail = () => {
       // 2000 - if wanting timeout
     );
   };
-
+ 
   useEffect(() => {
     fetchDataRelease();
   }, []);
-
+ 
   // Fetch dj mixes
   const [mix, setMix] = useState([]);
   const [isLoadingMix, setIsLoadingMix] = useState(false);
-
+ 
   const fetchDjRelases = () => {
     setIsLoadingMix(true);
     setTimeout(
@@ -87,13 +102,13 @@ const ArtistDetail = () => {
       // 2000 - if wanting timeout
     );
   };
-
+ 
   useEffect(() => {
     fetchDjRelases();
   }, []);
-
+ 
   // console.log(mix);
-
+ 
   const params = useParams();
   // Test for search through tracklist!!
   // let artistAppears = album.filter(function (e) {
@@ -247,7 +262,7 @@ const ArtistDetail = () => {
                     <p>{artists_text}</p>
                   </div>
                   <div className={styles.appearsOnSectionHeader}>
-                    <h1>Appears on:</h1>
+                    <h1>Featured on these releases:</h1>
                   </div>
                   <div>
                     {/* Filter on first name before whitespace + show these compiled albums*/}
@@ -255,9 +270,7 @@ const ArtistDetail = () => {
                       {album
                         .filter(
                           (e) =>
-                            // e.release_text.includes(name.split(" ")[0])
-                            //  ||
-                            e.release_text
+                                                     e.release_text
                               .toString()
                               .replace(/\s/g, "")
                               .toLowerCase()
@@ -285,16 +298,27 @@ const ArtistDetail = () => {
                             flac,
                             artist,
                             path,
+                            credits,
                           }) => {
+                            const creditRoles = getCreditRoles(
+                              credits,
+                              nameNoSpace
+                            );
                             return (
                               <div
                                 className={
-                                  artist.length + album_name.length <= 30
-                                    ? styles["appearsOnSection"]
-                                    : styles["appearsOnSectionLong"]
+                                   styles["appearsOnSectionLong"]
+                                 
                                 }
                                 key={album_name}
+                              
                               >
+                                 {creditRoles.length > 0 && (
+                                  <p className={styles.creditRoles}>
+                                                                      {/* {name.replace(/_+/g, " ")} –{" "} */}
+                                    {creditRoles.join(" & ")}
+                                  </p>
+                                )}
                                 <a
                                   href={
                                     "https://horrordelic.com/release/" + path
@@ -321,7 +345,9 @@ const ArtistDetail = () => {
                                     />
                                   </div>
                                 </a>
-
+ 
+                               
+ 
                                 <div className={styles.streamLinks}>
                                   <a
                                     href={bandcamp}
@@ -347,7 +373,7 @@ const ArtistDetail = () => {
                                   ) : (
                                     ""
                                   )}
-
+ 
                                   <a
                                     href={youtube_playlist_embed}
                                     target="_blank"
@@ -385,13 +411,13 @@ const ArtistDetail = () => {
                             );
                           }
                         )}
-
+ 
                       <div className={styles.appearsOnSectionHeader}>
                         {category.toLowerCase() === "dj" ? <h1>Mixes:</h1> : ""}
                       </div>
-
+ 
                       {mix
-
+ 
                         .filter(
                           (e) => e.name.toLowerCase() === name.toLowerCase()
                         )
@@ -452,5 +478,6 @@ const ArtistDetail = () => {
     </main>
   );
 };
-
+ 
 export default ArtistDetail;
+ 
