@@ -325,9 +325,9 @@ const ArtistDetail = () => {
                                   }
                                   target="_self"
                                   // rel="noreferrer"
-                                >                                  <p className={styles.albumReleaseNameStream}>
-                                    {artist}: {album_name}
-                                  </p>
+                                >                                  <h1 className={styles.albumReleaseNameStream}>
+                                    <span className={styles.albumReleaseNameStreamFirstWord}>{artist}</span>:  <span className={styles.albumReleaseNameStreamSecondWord}>{album_name}</span>
+                                  </h1>
                                   <div
                                     className={
                                       styles.imageContainerYoutubeImage

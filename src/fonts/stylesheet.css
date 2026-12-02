@@ -1,6 +1,41 @@
 @font-face {
-  font-family: "megalomaniac_headlinersRg";
+  font-family: "megalomaniac";
   src: url("./megalomaniac-webfont.woff2") format("woff2"), url("./megalomaniac-webfont.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "01Digitall";
+  src: url("./01Digitall.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HelveticaNeue-Black";
+  src: url("./HelveticaNeue-Black.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto-Regular";
+  src: url("./Roboto-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Roboto-Regular";
+  src: url("./Roboto-Regular.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "SAIBA-45";
+  src: url("./SAIBA-45.otf") format("otf");
   font-weight: normal;
   font-style: normal;
 }
