@@ -1,3 +1,5 @@
+/* PLACEHOLDER
+
 @font-face {
   font-family: "megalomaniac";
   src: url("./megalomaniac-webfont.woff2") format("woff2"), url("./megalomaniac-webfont.woff") format("woff");
@@ -33,9 +35,16 @@
   font-style: normal;
 }
 
-@font-face {
+/* @font-face {
   font-family: "SAIBA-45";
-  src: url("./SAIBA-45.otf") format("otf");
+  src: url("./fonts/SAIBA-45.woff2") format("woff2");
   font-weight: normal;
   font-style: normal;
-}
+} */
+
+@font-face {
+  font-family: "SAIBA-45";
+  src: url("./SAIBA-45.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+} */

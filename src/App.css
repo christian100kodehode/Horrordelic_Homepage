@@ -5,7 +5,12 @@
   display: block;
   margin: auto;
 }
-
+@font-face {
+  font-family: "SAIBA-45";
+  src: url("./fonts/SAIBA-45.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
 [data-theme="light"] {
   --background: white;
   --backgroundImage: url("./images/triangles1.svg");
